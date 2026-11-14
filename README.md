@@ -1,6 +1,6 @@
 # CarnIA
 
-El teórico del carné, pero con partidas, retos y piques. CarnIA sirve para practicar las preguntas de la DGT del permiso B: puedes ir a tu bola, repasar lo que más fallas o jugar un 1 contra 1 en tiempo real.
+Estudiar el teórico del carné puede hacerse bastante cuesta arriba, así que aquí va mi invento para meterle partidas, retos y algún pique. **CarnIA** sirve para practicar preguntas del permiso B: puedes ir a tu bola, repasar lo que más fallas o jugar un 1 contra 1 en tiempo real.
 
 La idea es que estudiar señales y prioridades dé un poco menos de pereza. Si vas a fallar una pregunta, por lo menos que te explique por qué.
 
