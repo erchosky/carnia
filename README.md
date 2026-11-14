@@ -1,10 +1,14 @@
 # CarnIA
 
-Estudiar el teórico del carné puede hacerse bastante cuesta arriba, así que aquí va mi invento para meterle partidas, retos y algún pique. **CarnIA** sirve para practicar preguntas del permiso B: puedes ir a tu bola, repasar lo que más fallas o jugar un 1 contra 1 en tiempo real.
+Una aplicación para practicar el teórico del permiso B con preguntas explicadas, partidas individuales y duelos en tiempo real.
 
-La idea es que estudiar señales y prioridades dé un poco menos de pereza. Si vas a fallar una pregunta, por lo menos que te explique por qué.
+Incluye retos diarios, repaso de errores y progresión. La web y la API comparten contratos para mantener coherentes las reglas del juego.
 
-## Qué trae
+[Funciones principales](#funciones-principales) · [Arquitectura](#arquitectura) · [Instalación y arranque](#instalación-y-arranque) · [Variables de entorno](#variables-de-entorno) · [Comandos](#comandos) · [Seguridad](#seguridad)
+
+---
+
+## Funciones principales
 
 - **Solo**: 10 preguntas cronometradas por categoría o mezcladas, puntuación por velocidad, explicación tras cada respuesta y XP. Incluye *Modo Trampa* (solo preguntas engañosas).
 - **PvP 1v1 en tiempo real**: sala privada por código o emparejamiento aleatorio, modos Clásico, Supervivencia (3 vidas) y Blitz, rondas/tiempo/categorías configurables, ELO, revancha y reconexión.
@@ -13,7 +17,7 @@ La idea es que estudiar señales y prioridades dé un poco menos de pereza. Si v
 - **Progresión**: niveles por XP, ranking por temporada, logros y perfiles públicos.
 - **Reglas rápidas**: mnemotecnias para lo más preguntado.
 
-## Qué hay por dentro
+## Arquitectura
 
 Monorepo **pnpm 10 + Turborepo**, TypeScript 6 en todo el código:
 
@@ -30,7 +34,7 @@ docs/                      Despliegue e historial de auditoría
 - **El servidor manda en el PvP**: valida respuestas, mide tiempos y calcula puntuación y ganador. Las reglas del juego son funciones puras (`apps/api/src/modules/game/engine`) con tests; el orquestador en tiempo real (`modules/realtime`) solo coordina timers, sockets y persistencia.
 - **Contratos compartidos**: web y API importan los mismos esquemas y tipos de `@carnia/contracts`, así que un cambio de payload rompe la compilación en ambos lados.
 
-## Cómo arrancarlo
+## Instalación y arranque
 
 Requisitos: **Node.js 24** (`.nvmrc`; mínimo 22.12), Corepack (incluido en Node) y Docker (o PostgreSQL/Redis propios).
 
@@ -105,7 +109,7 @@ La web está preparada para Vercel (`apps/web/vercel.json`) y la API para Railwa
 
 Antes de exponerla públicamente: secretos reales, URLs HTTPS/WSS, `TRUST_PROXY`, `prisma migrate deploy`, borrar o cambiar las cuentas demo y configurar backups de PostgreSQL.
 
-## Cosas que todavía tienen sus peros
+## Limitaciones conocidas
 
 - Las salas PvP y las sesiones Solo viven en memoria del proceso: escalar la API a varias instancias requiere afinidad de sesión o mover ese estado a Redis.
 - Los tokens del cliente se guardan en `localStorage`; migrar a cookies `HttpOnly` reduciría el impacto de un XSS.
