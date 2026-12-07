@@ -13,6 +13,10 @@ Incluye retos diarios, repaso de errores y progresión. La web y la API comparte
 
 ---
 
+## Por dónde empezaría
+
+Yo haría primero un test en solitario y fallaría alguna pregunta a propósito. Lo que me interesa de ese recorrido es que puedas leer la explicación y volver a encontrarte la pregunta en el repaso. Los duelos añaden otra capa: tienes tiempo limitado y juegas el mismo bloque que la otra persona.
+
 ## Funciones principales
 
 - **Solo**: 10 preguntas cronometradas por categoría o mezcladas, puntuación por velocidad, explicación tras cada respuesta y XP. Incluye *Modo Trampa* (solo preguntas engañosas).
