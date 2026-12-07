@@ -1,5 +1,10 @@
 # CarnIA
 
+Estudiar el teórico del carnet haciendo siempre los mismos tests se puede hacer bastante pesado. Así que la idea de CarnIA es llevarlo un poco más al terreno de los videojuegos: preguntas con tiempo, experiencia, niveles y partidas contra otra persona.
+
+Puedes practicar solo, echar un duelo 1v1, hacer el reto diario o repasar las preguntas que más fallas. No se trata únicamente de acertar, también te explica la respuesta para que entiendas por qué era esa.
+
+
 Una aplicación para practicar el teórico del permiso B con preguntas explicadas, partidas individuales y duelos en tiempo real.
 
 Incluye retos diarios, repaso de errores y progresión. La web y la API comparten contratos para mantener coherentes las reglas del juego.
